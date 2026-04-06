@@ -39,8 +39,6 @@ public class ArticlesController: ControllerBase
     public async Task<IActionResult> GetArticlesListByTag([FromRoute] string tag, [FromQuery] int page = 1)
     {
         var result = await _articlesService.GetArticlesListByTag(tag, page);
-        if (result == null)
-            return NotFound();
         return Ok(result);
     }
 

@@ -1,0 +1,315 @@
+### Add 26 Articles to /api/Articles
+
+@baseUrl = http://localhost:5182
+
+### Article 1
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 1",
+  "Content": "Content for article 1",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag1 tag2"
+}
+
+### Article 2
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 2",
+  "Content": "Content for article 2",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag2 tag3"
+}
+
+### Article 3
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 3",
+  "Content": "Content for article 3",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag1 tag3"
+}
+
+### Article 4
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 4",
+  "Content": "Content for article 4",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag4"
+}
+
+### Article 5
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 5",
+  "Content": "Content for article 5",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag5"
+}
+
+### Article 6
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 6",
+  "Content": "Content for article 6",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag1"
+}
+
+### Article 7
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 7",
+  "Content": "Content for article 7",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag2"
+}
+
+### Article 8
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 8",
+  "Content": "Content for article 8",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag3"
+}
+
+### Article 9
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 9",
+  "Content": "Content for article 9",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag4"
+}
+
+### Article 10
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 10",
+  "Content": "Content for article 10",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag5"
+}
+
+### Article 11
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 11",
+  "Content": "Content for article 11",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag1"
+}
+
+### Article 12
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 12",
+  "Content": "Content for article 12",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag2"
+}
+
+### Article 13
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 13",
+  "Content": "Content for article 13",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag3"
+}
+
+### Article 14
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 14",
+  "Content": "Content for article 14",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag4"
+}
+
+### Article 15
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 15",
+  "Content": "Content for article 15",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag5"
+}
+
+### Article 16
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 16",
+  "Content": "Content for article 16",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag1"
+}
+
+### Article 17
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 17",
+  "Content": "Content for article 17",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag2"
+}
+
+### Article 18
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 18",
+  "Content": "Content for article 18",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag3"
+}
+
+### Article 19
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 19",
+  "Content": "Content for article 19",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag4"
+}
+
+### Article 20
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 20",
+  "Content": "Content for article 20",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag5"
+}
+
+### Article 21
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 21",
+  "Content": "Content for article 21",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag1"
+}
+
+### Article 22
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 22",
+  "Content": "Content for article 22",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag2"
+}
+
+### Article 23
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 23",
+  "Content": "Content for article 23",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag3"
+}
+
+### Article 24
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 24",
+  "Content": "Content for article 24",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag4"
+}
+
+### Article 25
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 25",
+  "Content": "Content for article 25",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag5"
+}
+
+### Article 26
+POST {{baseUrl}}/api/Articles
+Content-Type: application/json
+
+{
+  "Title": "Article 26",
+  "Content": "Content for article 26",
+  "CreateDate": "2026-04-06",
+  "PublishedStatus": 1,
+  "Tags": "tag1"
+}
