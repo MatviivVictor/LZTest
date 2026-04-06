@@ -1,28 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using LZTest.Application.Interfaces;
+using LZTest.Application.Models;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using LZTest.Domain.Entries;
 using LZTest.Infrastructure.Data;
 
 namespace LZTest.Controllers
 {
     public class ArticlesController : Controller
     {
-        private readonly ApplicationDbContext _context;
+        private readonly IArticlesService _articlesService;
 
-        public ArticlesController(ApplicationDbContext context)
+        public ArticlesController(IArticlesService articlesService)
         {
-            _context = context;
+            _articlesService = articlesService;
         }
 
         // GET: Articles
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Articles.ToListAsync());
+            var result = await _articlesService.GetArticlesList(1, null);
+            return View(result);
         }
 
         // GET: Articles/Details/5
@@ -33,8 +30,7 @@ namespace LZTest.Controllers
                 return NotFound();
             }
 
-            var article = await _context.Articles
-                .FirstOrDefaultAsync(m => m.Id == id);
+            var article = await _articlesService.GetArticleDetails(id.Value);
             if (article == null)
             {
                 return NotFound();
@@ -54,14 +50,16 @@ namespace LZTest.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Title,Content,CreateDate,PublishedStatus")] Article article)
+        public async Task<IActionResult> Create(
+            [Bind("Title,Content,CreateDate,PublishedStatus,Tags")]
+            ArticleCommonRequest article)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(article);
-                await _context.SaveChangesAsync();
+                var result = await _articlesService.CreateArticle(article);
                 return RedirectToAction(nameof(Index));
             }
+
             return View(article);
         }
 
@@ -73,11 +71,12 @@ namespace LZTest.Controllers
                 return NotFound();
             }
 
-            var article = await _context.Articles.FindAsync(id);
+            var article = await _articlesService.GetArticleDetails(id.Value);
             if (article == null)
             {
                 return NotFound();
             }
+
             return View(article);
         }
 
@@ -86,33 +85,18 @@ namespace LZTest.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Title,Content,CreateDate,PublishedStatus")] Article article)
+        public async Task<IActionResult> Edit(int id,
+            [Bind("Title,Content,CreateDate,PublishedStatus,Tags")]
+            ArticleCommonRequest model)
         {
-            if (id != article.Id)
-            {
-                return NotFound();
-            }
-
             if (ModelState.IsValid)
             {
-                try
-                {
-                    _context.Update(article);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!ArticleExists(article.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
+                await _articlesService.UpdateArticle(id, model);
                 return RedirectToAction(nameof(Index));
             }
+
+            var article = await _articlesService.GetArticleDetails(id);
+
             return View(article);
         }
 
@@ -124,8 +108,7 @@ namespace LZTest.Controllers
                 return NotFound();
             }
 
-            var article = await _context.Articles
-                .FirstOrDefaultAsync(m => m.Id == id);
+            var article = await _articlesService.GetArticleDetails(id.Value);
             if (article == null)
             {
                 return NotFound();
@@ -139,19 +122,9 @@ namespace LZTest.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var article = await _context.Articles.FindAsync(id);
-            if (article != null)
-            {
-                _context.Articles.Remove(article);
-            }
+            await _articlesService.DeleteArticle(id);
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
-        }
-
-        private bool ArticleExists(int id)
-        {
-            return _context.Articles.Any(e => e.Id == id);
         }
     }
 }
