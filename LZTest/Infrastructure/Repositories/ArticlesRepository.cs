@@ -26,7 +26,7 @@ public class ArticlesRepository : IArticlesRepository
         if (!string.IsNullOrWhiteSpace(searchQuery))
         {
             searchQuery = searchQuery.ToLower();
-            query = query.Where(a => EF.Functions.Like(a.Title, $"%{searchQuery}%"));
+            query = query.Where(a => EF.Functions.ILike(a.Title, $"%{searchQuery}%"));
         }
 
         return query.OrderByDescending(x => x.Id);

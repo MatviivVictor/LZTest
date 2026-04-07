@@ -22,6 +22,19 @@ namespace LZTest.Controllers
             return View(result);
         }
 
+        [HttpPost]
+        public async Task<IActionResult> Index([Bind("SearchQuery")]
+            ArticlesListResponseModel model)
+        {
+            if (string.IsNullOrEmpty(model.SearchQuery))
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            var result = await _articlesService.GetArticlesList(1, model.SearchQuery);
+            return View(result);
+        }
+        
         // GET: Articles/Details/5
         public async Task<IActionResult> Details(int? id)
         {

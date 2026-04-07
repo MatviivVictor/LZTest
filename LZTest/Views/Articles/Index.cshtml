@@ -10,27 +10,37 @@
 <p>
     <a asp-action="Create">Create New</a>
 </p>
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Index">
+            <input asp-for="SearchQuery" class="form-control"/>
+            <input type="hidden" asp-for="Page"/>
+            <input type="submit" value="Search" class="btn btn-primary"/>
+        </form>
+    </div>
+</div>
 <table class="table">
     <thead>
-        <tr>
-            <th>
-                @Html.DisplayName("Title")
-            </th>
-            <th>
-                @Html.DisplayName("Content")
-            </th>
-            <th>
-                @Html.DisplayName("Create Date")
-            </th>
-            <th>
-                @Html.DisplayName("Published Status")
-            </th>
-            <th></th>
-            <th></th>
-        </tr>
+    <tr>
+        <th>
+            @Html.DisplayName("Title")
+        </th>
+        <th>
+            @Html.DisplayName("Content")
+        </th>
+        <th>
+            @Html.DisplayName("Create Date")
+        </th>
+        <th>
+            @Html.DisplayName("Published Status")
+        </th>
+        <th></th>
+        <th></th>
+    </tr>
     </thead>
     <tbody>
-@foreach (var item in Model.Articles) {
+    @foreach (var item in Model.Articles)
+    {
         <tr>
             <td>
                 @Html.DisplayFor(modelItem => item.Title)
@@ -56,10 +66,10 @@
                 <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
             </td>
         </tr>
-}
+    }
     </tbody>
 </table>
-@if(Model.HasNextPage)
+@if (Model.HasNextPage)
 {
     <a asp-action="Index" asp-route-page="@(Model.Page + 1)">Next</a>
 }
