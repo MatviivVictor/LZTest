@@ -23,8 +23,7 @@ namespace LZTest.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Index([Bind("SearchQuery")]
-            ArticlesListResponseModel model)
+        public async Task<IActionResult> Index([Bind("SearchQuery")] ArticlesListResponseModel model)
         {
             if (string.IsNullOrEmpty(model.SearchQuery))
             {
@@ -34,7 +33,21 @@ namespace LZTest.Controllers
             var result = await _articlesService.GetArticlesList(1, model.SearchQuery);
             return View(result);
         }
-        
+
+        [HttpGet]
+        public async Task<IActionResult> Tags(string tag)
+        {
+            tag = tag.Trim().Trim('#');
+            if (string.IsNullOrEmpty(tag))
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            ViewData["Tag"] = tag;
+            var result = await _articlesService.GetArticlesListByTag(tag, 1);
+            return View(result);
+        }
+
         // GET: Articles/Details/5
         public async Task<IActionResult> Details(int? id)
         {

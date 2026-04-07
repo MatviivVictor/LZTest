@@ -57,7 +57,7 @@
             <td>
                 @foreach (var tag in item.TagsList)
                 {
-                    <a asp-action="Index" asp-route-tag="@tag">#@tag</a>
+                    <a asp-action="Tags" asp-route-tag="@tag">#@tag</a>
                 }
             </td>
             <td>
@@ -99,7 +99,7 @@
                                 let tagsHtml = "";
                                 if (item.tagsList && item.tagsList.length > 0) {
                                     item.tagsList.forEach(tag => {
-                                        tagsHtml += `<a href="/Articles?tag=${encodeURIComponent(tag)}">#${tag}</a> `;
+                                        tagsHtml += `<a href="/Articles/Tags?tag=${encodeURIComponent(tag)}">#${tag}</a> `;
                                     });
                                 }
 
