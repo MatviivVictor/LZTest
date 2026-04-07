@@ -1,3 +1,5 @@
+using LZTest.Domain.Enums;
+
 namespace LZTest.Application.Models;
 
 public class ArticleItemModel
@@ -6,6 +8,7 @@ public class ArticleItemModel
     public string Title { get; set; }
     public string Content { get; set; }
     public DateTime CreateDate { get; set; }
-    public string PublishedStatus { get; set; }
-    public List<string> Tags { get; set; }
+    public PublishedStatusesEnum PublishedStatus { get; set; }
+    public List<string> TagsList { get; set; } = [];
+    public string? Tags => string.Join(" ", TagsList);
 }

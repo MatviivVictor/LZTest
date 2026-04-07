@@ -26,10 +26,10 @@ public class ArticlesRepository : IArticlesRepository
         if (!string.IsNullOrWhiteSpace(searchQuery))
         {
             searchQuery = searchQuery.ToLower();
-            query = query.Where(a => EF.Functions.Like(a.Title, $"%{searchQuery}%"));
+            query = query.Where(a => EF.Functions.ILike(a.Title, $"%{searchQuery}%"));
         }
 
-        return query;
+        return query.OrderByDescending(x => x.Id);
     }
 
     public IQueryable<Article> GetArticlesListByTag(string tag)
@@ -57,7 +57,7 @@ public class ArticlesRepository : IArticlesRepository
         {
             Title = request.Title,
             Content = request.Content,
-            CreateDate = GetDate(request.CreateDate),
+            CreateDate = GetUTCDate(request.CreateDate),
             PublishedStatus = request.PublishedStatus,
             Tags = tags
         };
@@ -93,7 +93,7 @@ public class ArticlesRepository : IArticlesRepository
             .ToArray());
         article.Title = request.Title;
         article.Content = request.Content;
-        article.CreateDate = GetDate(request.CreateDate);
+        article.CreateDate = GetUTCDate(request.CreateDate);
         article.PublishedStatus = request.PublishedStatus;
         article.Tags = tags;
         _context.Articles.Update(article);
@@ -101,11 +101,9 @@ public class ArticlesRepository : IArticlesRepository
         return article;
     }
 
-    private DateTime GetDate(string requestCreateDate)
+    private DateTime GetUTCDate(DateTime requestCreateDate)
     {
-        if (!DateTime.TryParse(requestCreateDate, out var localDate))
-            return DateTime.UtcNow;
-
-        return DateTime.SpecifyKind(localDate, DateTimeKind.Local).ToUniversalTime();
+        var ticks = requestCreateDate.Ticks;
+        return new DateTime(ticks, DateTimeKind.Utc);
     }
 }

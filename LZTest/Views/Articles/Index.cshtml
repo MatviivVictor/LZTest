@@ -1,0 +1,132 @@
+﻿@using Microsoft.OpenApi.Extensions
+@model LZTest.Application.Models.ArticlesListResponseModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<div class="row">
+    <div class="col-md-4">
+        <form id="SearchForm" asp-action="Index">
+            <input asp-for="SearchQuery" class="form-control"/>
+            <input type="hidden" asp-for="Page"/>
+            <input type="submit" value="Search" class="btn btn-primary"/>
+        </form>
+    </div>
+</div>
+<table class="table" id="ArticlesTable">
+    <thead>
+    <tr>
+        <th>
+            @Html.DisplayName("Title")
+        </th>
+        <th>
+            @Html.DisplayName("Content")
+        </th>
+        <th>
+            @Html.DisplayName("Create Date")
+        </th>
+        <th>
+            @Html.DisplayName("Published Status")
+        </th>
+        <th></th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Articles)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Content)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreateDate)
+            </td>
+            <td>
+                @item.PublishedStatus.GetDisplayName()
+            </td>
+            <td>
+                @foreach (var tag in item.TagsList)
+                {
+                    <a asp-action="Tags" asp-route-tag="@tag">#@tag</a>
+                }
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+@if (Model.HasNextPage)
+{
+    <button type="button" id="LoadMore" class="btn btn-secondary">Next</button>
+}
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const loadMoreBtn = document.getElementById("LoadMore");
+            if (loadMoreBtn) {
+                loadMoreBtn.addEventListener("click", function () {
+                    const searchForm = document.getElementById("SearchForm");
+                    const searchQueryInput = searchForm.querySelector('input[name="SearchQuery"]');
+                    const pageInput = searchForm.querySelector('input[name="Page"]');
+
+                    let page = parseInt(pageInput.value) || 1;
+                    const searchQuery = searchQueryInput.value;
+
+                    page++;
+
+                    fetch(`/api/Articles/list?page=${page}&searchQuery=${encodeURIComponent(searchQuery)}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            const tableBody = document.querySelector("#ArticlesTable tbody");
+                            data.articles.forEach(item => {
+                                const row = document.createElement("tr");
+                                
+                                let tagsHtml = "";
+                                if (item.tagsList && item.tagsList.length > 0) {
+                                    item.tagsList.forEach(tag => {
+                                        tagsHtml += `<a href="/Articles/Tags?tag=${encodeURIComponent(tag)}">#${tag}</a> `;
+                                    });
+                                }
+
+                                row.innerHTML = `
+                                    <td>${item.title}</td>
+                                    <td>${item.content}</td>
+                                    <td>${new Date(item.createDate).toLocaleString()}</td>
+                                    <td>${item.publishedStatus === 1 ? "Published" : "Not Published"}</td>
+                                    <td>${tagsHtml}</td>
+                                    <td>
+                                        <a href="/Articles/Edit/${item.id}">Edit</a> |
+                                        <a href="/Articles/Details/${item.id}">Details</a> |
+                                        <a href="/Articles/Delete/${item.id}">Delete</a>
+                                    </td>
+                                `;
+                                tableBody.appendChild(row);
+                            });
+
+                            pageInput.value = data.page;
+                            
+                            if (!data.hasNextPage) {
+                                loadMoreBtn.style.display = 'none';
+                            }
+                        })
+                        .catch(error => console.error('Error loading articles:', error));
+                });
+            }
+        });
+    </script>
+}

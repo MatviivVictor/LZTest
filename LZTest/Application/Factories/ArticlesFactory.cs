@@ -12,7 +12,7 @@ public static class ArticlesFactory
         Title = article.Title,
         Content = article.Content,
         CreateDate = article.CreateDate,
-        PublishedStatus = article.PublishedStatus.ToString(),
-        Tags = article.Tags.Select(x => x.Name).ToList()
+        PublishedStatus = article.PublishedStatus,
+        TagsList = article.Tags.Select(x => x.Name).ToList()
     };
 }
