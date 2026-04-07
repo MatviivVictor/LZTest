@@ -12,14 +12,14 @@
 </p>
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="Index">
+        <form id="SearchForm" asp-action="Index">
             <input asp-for="SearchQuery" class="form-control"/>
             <input type="hidden" asp-for="Page"/>
             <input type="submit" value="Search" class="btn btn-primary"/>
         </form>
     </div>
 </div>
-<table class="table">
+<table class="table" id="ArticlesTable">
     <thead>
     <tr>
         <th>
@@ -71,5 +71,62 @@
 </table>
 @if (Model.HasNextPage)
 {
-    <a asp-action="Index" asp-route-page="@(Model.Page + 1)">Next</a>
+    <button type="button" id="LoadMore" class="btn btn-secondary">Next</button>
+}
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const loadMoreBtn = document.getElementById("LoadMore");
+            if (loadMoreBtn) {
+                loadMoreBtn.addEventListener("click", function () {
+                    const searchForm = document.getElementById("SearchForm");
+                    const searchQueryInput = searchForm.querySelector('input[name="SearchQuery"]');
+                    const pageInput = searchForm.querySelector('input[name="Page"]');
+
+                    let page = parseInt(pageInput.value) || 1;
+                    const searchQuery = searchQueryInput.value;
+
+                    page++;
+
+                    fetch(`/api/Articles/list?page=${page}&searchQuery=${encodeURIComponent(searchQuery)}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            const tableBody = document.querySelector("#ArticlesTable tbody");
+                            data.articles.forEach(item => {
+                                const row = document.createElement("tr");
+                                
+                                let tagsHtml = "";
+                                if (item.tagsList && item.tagsList.length > 0) {
+                                    item.tagsList.forEach(tag => {
+                                        tagsHtml += `<a href="/Articles?tag=${encodeURIComponent(tag)}">#${tag}</a> `;
+                                    });
+                                }
+
+                                row.innerHTML = `
+                                    <td>${item.title}</td>
+                                    <td>${item.content}</td>
+                                    <td>${new Date(item.createDate).toLocaleString()}</td>
+                                    <td>${item.publishedStatus === 1 ? "Published" : "Not Published"}</td>
+                                    <td>${tagsHtml}</td>
+                                    <td>
+                                        <a href="/Articles/Edit/${item.id}">Edit</a> |
+                                        <a href="/Articles/Details/${item.id}">Details</a> |
+                                        <a href="/Articles/Delete/${item.id}">Delete</a>
+                                    </td>
+                                `;
+                                tableBody.appendChild(row);
+                            });
+
+                            pageInput.value = data.page;
+                            
+                            if (!data.hasNextPage) {
+                                loadMoreBtn.style.display = 'none';
+                            }
+                        })
+                        .catch(error => console.error('Error loading articles:', error));
+                });
+            }
+        });
+    </script>
 }
