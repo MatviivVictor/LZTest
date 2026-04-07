@@ -35,7 +35,7 @@ namespace LZTest.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Tags(string tag)
+        public IActionResult Tags(string tag)
         {
             tag = tag.Trim().Trim('#');
             if (string.IsNullOrEmpty(tag))
@@ -44,8 +44,7 @@ namespace LZTest.Controllers
             }
 
             ViewData["Tag"] = tag;
-            var result = await _articlesService.GetArticlesListByTag(tag, 1);
-            return View(result);
+            return View();
         }
 
         // GET: Articles/Details/5
