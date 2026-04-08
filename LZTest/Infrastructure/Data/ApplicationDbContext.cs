@@ -12,6 +12,7 @@ public class ApplicationDbContext: DbContext
     
     public virtual DbSet<Article> Articles { get; set; }
     public virtual DbSet<Tag> Tags { get; set; }
+    public virtual DbSet<Product> Products { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -24,6 +25,10 @@ public class ApplicationDbContext: DbContext
 
         modelBuilder.Entity<Tag>()
             .HasIndex(t => t.Name)
+            .IsUnique();
+        
+        modelBuilder.Entity<Product>()
+            .HasIndex(x => x.FakeStoreId)
             .IsUnique();
     }
 }

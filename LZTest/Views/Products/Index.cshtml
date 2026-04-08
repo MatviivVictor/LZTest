@@ -1,0 +1,13 @@
+@model LZTest.Application.Models.ProductsListResponseModel
+
+@{
+    ViewData["Title"] = "Index";
+
+}
+
+<h2>Products</h2>
+
+@if (Model.Products.Count == 0)
+{
+    <a asp-action="Import">Import products</a>
+}
