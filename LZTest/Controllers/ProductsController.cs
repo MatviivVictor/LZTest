@@ -27,11 +27,7 @@ public class ProductsController : Controller
     
     public async Task<IActionResult> Details(int id)
     {
-        var product = await _productsService.GetProductDetails(id);
-        if (product == null)
-        {
-            return NotFound();
-        }
-        return View(product);
+        ViewData["Id"] = id;
+        return View();
     }
 }

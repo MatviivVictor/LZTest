@@ -1,46 +1,68 @@
-@model LZTest.Application.Models.ProductItemModel
-
 @{
     ViewData["Title"] = "Details";
+    var productId = ViewData["Id"] as int? ?? throw new ArgumentNullException();
 }
 
-<h2>@ViewData["Title"]</h2>
+<h2>Details</h2>
 
 <div>
     <h4>Article</h4>
     <hr/>
     <dl class="row">
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Title)
+            Title
         </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Title)
+        <dd class="col-sm-10" id="title">
         </dd>
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Price)
+            Price
         </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Price)
+        <dd class="col-sm-10" id="price">
         </dd>
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Description)
+            Description
         </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Description)
+        <dd class="col-sm-10" id="description">
         </dd>
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Category)
+            Category
         </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Category)
+        <dd class="col-sm-10" id="category">
         </dd>
         <dt class="col-sm-2">
         </dt>
-        <dd class="col-sm-8">
-            <img src="@Model.Image" alt="@Model.Title" style="width: 100%"/>
+        <dd class="col-sm-8" id="image">
         </dd>
     </dl>
 </div>
 <div>
     <a asp-action="Index">Back to List</a>
 </div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            function loadProduct(id) {
+                fetch(`/api/Products/${id}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        const title = document.getElementById("title");
+                        const price = document.getElementById("price");
+                        const description = document.getElementById("description");
+                        const category = document.getElementById("category");
+                        const image = document.getElementById("image");
+
+                        title.textContent = data.title;
+                        price.textContent = data.price;
+                        description.textContent = data.description;
+                        category.textContent = data.category;
+                        image.innerHTML = `<img src="${data.image}" alt="${data.title}" style="width: 100%"/>`;
+
+                    })
+                    .catch(error => console.error('Error loading product:', error));
+            }
+
+            loadProduct(@productId)
+        })
+    </script>
+}
