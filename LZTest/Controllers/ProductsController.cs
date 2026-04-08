@@ -1,5 +1,4 @@
 using LZTest.Application.Interfaces;
-using LZTest.Application.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LZTest.Controllers;

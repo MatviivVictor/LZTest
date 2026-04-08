@@ -51,8 +51,9 @@ public class ArticlesRepository : IArticlesRepository
 
     public async Task<Article> Create(ArticleCommonRequest request)
     {
-        var tags = await _tagsRepository.GetOrCreateTags(request.Tags.Split(' ').Select(x => x.Trim().Trim('#'))
-            .ToArray());
+        var tagsStr = ConvertStrToTagsArray(request);
+        
+        var tags = tagsStr.Any() ?  await _tagsRepository.GetOrCreateTags(tagsStr) : new List<Tag>();
         var article = new Article
         {
             Title = request.Title,
@@ -65,6 +66,15 @@ public class ArticlesRepository : IArticlesRepository
 
         await _context.SaveChangesAsync();
         return article;
+    }
+
+    private string[] ConvertStrToTagsArray(ArticleCommonRequest request)
+    {
+        return request.Tags == null 
+            ? Array.Empty<string>() 
+            : request.Tags.Split(' ').Select(x => x.Trim().Trim('#'))
+                .Where(x => !string.IsNullOrWhiteSpace(x))
+                .ToArray();
     }
 
     public async Task<bool> DeleteArticle(int id)
@@ -89,8 +99,10 @@ public class ArticlesRepository : IArticlesRepository
             return null;
         }
         
-        var tags = await _tagsRepository.GetOrCreateTags(request.Tags.Split(' ').Select(x => x.Trim().Trim('#'))
-            .ToArray());
+        var tagsStr = ConvertStrToTagsArray(request);
+        
+        var tags = tagsStr.Any() ?  await _tagsRepository.GetOrCreateTags(tagsStr) : new List<Tag>();
+
         article.Title = request.Title;
         article.Content = request.Content;
         article.CreateDate = GetUTCDate(request.CreateDate);
