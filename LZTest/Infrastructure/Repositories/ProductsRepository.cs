@@ -1,7 +1,6 @@
 using LZTest.Domain.Entries;
 using LZTest.Domain.Interfaces;
 using LZTest.Infrastructure.Data;
-using LZTest.Infrastructure.Services.FakeStore;
 using Microsoft.EntityFrameworkCore;
 
 namespace LZTest.Infrastructure.Repositories;
@@ -10,7 +9,7 @@ public class ProductsRepository : IProductsRepository
 {
     private readonly ApplicationDbContext _context;
 
-    public ProductsRepository(FakeStoreService fakeStoreService, ApplicationDbContext context)
+    public ProductsRepository(ApplicationDbContext context)
     {
         _context = context;
     }
@@ -23,7 +22,8 @@ public class ProductsRepository : IProductsRepository
         {
             query = query.Where(x =>
                 EF.Functions.ILike(x.Title, $"%{searchQuery}%") ||
-                EF.Functions.ILike(x.Description, $"%{searchQuery}%"));
+                EF.Functions.ILike(x.Description, $"%{searchQuery}%")||
+                EF.Functions.ILike(x.Category, $"%{searchQuery}%"));
         }
 
         return query.OrderByDescending(x => x.Id);
@@ -51,5 +51,15 @@ public class ProductsRepository : IProductsRepository
         }
 
         await _context.SaveChangesAsync();
+    }
+
+    public Task<Product?> GetProductById(int id)
+    {
+        return _context.Products.FirstOrDefaultAsync(x => x.Id == id);
+    }
+
+    public Task<bool> ProductsExist()
+    {
+        return _context.Products.AnyAsync();
     }
 }

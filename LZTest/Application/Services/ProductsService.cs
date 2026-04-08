@@ -4,18 +4,17 @@ using LZTest.Application.Interfaces;
 using LZTest.Application.Models;
 using LZTest.Domain.Entries;
 using LZTest.Domain.Interfaces;
-using LZTest.Infrastructure.Services.FakeStore;
 using Microsoft.EntityFrameworkCore;
 
 namespace LZTest.Application.Services;
 
 public class ProductsService : IProductsService
 {
-    private const int ProductsPerPage = 25;
+    private const int ProductsPerPage = 5;
     private readonly IProductsRepository _productsRepository;
-    private readonly FakeStoreService _fakeStoreService;
+    private readonly IFakeStoreService _fakeStoreService;
 
-    public ProductsService(IProductsRepository productsRepository, FakeStoreService fakeStoreService)
+    public ProductsService(IProductsRepository productsRepository, IFakeStoreService fakeStoreService)
     {
         _productsRepository = productsRepository;
         _fakeStoreService = fakeStoreService;
@@ -57,5 +56,21 @@ public class ProductsService : IProductsService
             Image = p.Image
         }).ToArray();
         await _productsRepository.CreateOrUpdateProducts(entities);
+    }
+
+    public async Task<ProductItemModel?> GetProductDetails(int id)
+    {
+        var product = await _productsRepository.GetProductById(id);
+        if (product == null)
+        {
+            return null;
+        }
+        
+        return ProductsFactory.CreateProductItemModel(product);
+    }
+
+    public Task<bool> ProductsExist()
+    {
+        return _productsRepository.ProductsExist();
     }
 }

@@ -9,7 +9,7 @@ public class FakeStoreService: IFakeStoreService
 
     public FakeStoreService(IHttpClientFactory clientFactory)
     {
-        _httpClient = clientFactory.CreateClient("FakeStore");
+        _httpClient = clientFactory.CreateClient("FakeStoreClient");
     }
 
     public async Task<List<FakeStoreProduct>> GetProducts()

@@ -25,7 +25,7 @@ public static class DependencyInjection
 
         services.AddHttpClient("FakeStoreClient", client => client.BaseAddress = new Uri("https://fakestoreapi.com/"));
         services.AddScoped<IFakeStoreService, FakeStoreService>();
-        services.AddScoped<IProductsService, ProductsService>();
         services.AddScoped<IProductsRepository, ProductsRepository>();
+        services.AddScoped<IProductsService, ProductsService>();
     }
 }
