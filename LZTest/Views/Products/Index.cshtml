@@ -1,0 +1,116 @@
+@{
+    ViewData["Title"] = "Index";
+    var shoqImportButton = !(ViewData["ProductsExist"] as bool? ?? false);
+}
+
+<h2>Products</h2>
+
+@if (shoqImportButton)
+{
+    <a class="btn btn-outline-info" asp-action="Imports">Import products</a>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <form id="SearchForm" asp-action="Index">
+                <input type="text" value="" name="SearchQuery" class="form-control"/>
+                <input type="hidden" value="1" name="Page"/>
+                <input type="button" value="Search" id="searchButton" class="btn btn-primary"/>
+            </form>
+        </div>
+    </div>
+    <table class="table" id="ProductsTable">
+        <thead>
+        <tr>
+            <th>
+                @Html.DisplayName("Title")
+            </th>
+            <th>
+                @Html.DisplayName("Price")
+            </th>
+            <th>
+                @Html.DisplayName("Description")
+            </th>
+            <th>
+                @Html.DisplayName("Category")
+            </th>
+            <th>
+                @Html.DisplayName("Picture")
+            </th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+    <button type="button" id="LoadMore" class="btn btn-secondary" style="display: none;">Next</button>
+
+    @section Scripts {
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const loadMoreBtn = document.getElementById("LoadMore");
+                const searchButton = document.getElementById("searchButton");
+                const searchForm = document.getElementById("SearchForm");
+                const searchQueryInput = searchForm.querySelector('input[name="SearchQuery"]');
+                const pageInput = searchForm.querySelector('input[name="Page"]');
+                const tableBody = document.querySelector("#ProductsTable tbody");
+
+                function loadProducts (page) {
+                    const searchQuery = searchQueryInput.value;
+                    
+                    fetch(`/api/Products/list?page=${page}&searchQuery=${encodeURIComponent(searchQuery)}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            data.products.forEach(item => {
+                                const row = document.createElement("tr");
+
+                                let imageHtml = "";
+                                if (item.image) {
+                                    imageHtml = `<img src="${item.image}" alt="${item.title}" style="max-width: 100px;">`
+                                }
+
+                                row.innerHTML = `
+                                    <td>${item.title}</td>
+                                    <td>${item.price}</td>
+                                    <td>${item.description}</td>
+                                    <td>${item.category}</td>
+                                    <td>${imageHtml}</td>
+                                    <td>
+                                        <a href="/Products/Details/${item.id}">Details</a>
+                                    </td>
+                                `;
+                                tableBody.appendChild(row);
+                            });
+
+                            pageInput.value = data.page;
+
+                            if (!data.hasNextPage) {
+                                loadMoreBtn.style.display = 'none';
+                            }
+                            else
+                            {
+                                loadMoreBtn.style.display = 'block';
+                            }
+                        })
+                        .catch(error => console.error('Error loading articles:', error));
+                }
+                
+                loadProducts(1);
+                
+                if (loadMoreBtn) {
+                    loadMoreBtn.addEventListener("click",  function () {
+                        let page = parseInt(pageInput.value) || 1;
+                        loadProducts(page + 1);
+                    });
+                }
+                
+                searchButton.addEventListener("click", function (event) {
+                    pageInput.value = 1;
+                    tableBody.replaceChildren();
+                    loadProducts(1);
+                });
+            });
+        </script>
+    }
+}
