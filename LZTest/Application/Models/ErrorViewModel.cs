@@ -1,4 +1,4 @@
-namespace LZTest.Models;
+namespace LZTest.Application.Models;
 
 public class ErrorViewModel
 {

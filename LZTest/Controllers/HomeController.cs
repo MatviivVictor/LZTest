@@ -1,6 +1,6 @@
 using System.Diagnostics;
+using LZTest.Application.Models;
 using Microsoft.AspNetCore.Mvc;
-using LZTest.Models;
 
 namespace LZTest.Controllers;
 
