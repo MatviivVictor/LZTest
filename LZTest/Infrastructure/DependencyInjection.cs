@@ -5,18 +5,19 @@ using LZTest.Infrastructure.Data;
 using LZTest.Infrastructure.Repositories;
 using LZTest.Infrastructure.Services.FakeStore;
 using Microsoft.EntityFrameworkCore;
+using Testcontainers.PostgreSql;
 
 namespace LZTest.Infrastructure;
 
 public static class DependencyInjection
 {
-    public static void AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    public static void AddInfrastructure(this IServiceCollection services, IConfiguration configuration,
+        PostgreSqlContainer postgreContainer)
     {
-        services.AddDbContext<ApplicationDbContext>((services, options) =>
+        services.AddDbContext<ApplicationDbContext>(options =>
         {
-            var connectionString = configuration.GetConnectionString("DefaultConnection");
             options.EnableDetailedErrors(true);
-            options.UseNpgsql(connectionString, npgsql => { npgsql.CommandTimeout(30); });
+            options.UseNpgsql(postgreContainer.GetConnectionString(), npgsql => { npgsql.CommandTimeout(30); });
         });
 
         services.AddScoped<IArticlesRepository, ArticlesRepository>();

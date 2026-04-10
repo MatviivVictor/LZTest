@@ -14,6 +14,7 @@
 
 - **Фреймворк**: .NET 9.0 (ASP.NET Core)
 - **База даних**: PostgreSQL
+- **Тестові контейнери**: Testcontainers.PostgreSql (для автоматичного розгортання БД у розробці)
 - **ORM**: Entity Framework Core
 - **Документація API**: Microsoft.AspNetCore.OpenApi
 - **UI**: MVC Razor Views з Bootstrap та jQuery
@@ -33,20 +34,16 @@
 ### Попередні вимоги
 
 - [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
-- Екземпляр бази даних [PostgreSQL](https://www.postgresql.org/download/)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (необхідний для роботи Testcontainers)
 
 ### Налаштування бази даних
 
-1.  Оновіть рядок підключення у файлі `appsettings.Development.json`, вказавши ваш екземпляр PostgreSQL:
-    ```json
-    "ConnectionStrings": {
-      "DefaultConnection": "..."
-    }
-    ```
-2.  Застосуйте міграції для створення схеми бази даних:
-    ```bash
-    dotnet ef database update
-    ```
+Застосунок використовує **Testcontainers.PostgreSql** для автоматичного запуску PostgreSQL у Docker під час розробки. Вам не потрібно вручну створювати базу даних або оновлювати рядок підключення для локального запуску, якщо Docker запущений.
+
+1.  Переконайтеся, що Docker запущений.
+2.  При першому запуску застосунок автоматично запустить контейнер та застосує міграції.
+
+Якщо ви бажаєте використовувати власну базу даних (не через Testcontainers), ви можете змінити конфігурацію в `Program.cs`.
 
 ### Запуск застосунку
 
